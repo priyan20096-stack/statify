@@ -1,165 +1,674 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Statify | Interactive Statistics Lab</title>
+<title>Statify | Multi-Variable Statistics Lab</title>
 <style>
 :root{--bg:#0b1020;--panel:#131b31;--panel2:#182440;--text:#edf2ff;--muted:#a8b4d0;--accent:#7c9cff;--cyan:#55dfd0;--line:#2b3858;--pink:#e9a0ff}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 85% 0%,#24386b 0,transparent 30%),var(--bg);color:var(--text)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 85% 0%,#24386b 0,transparent 30%),var(--bg);color:var(--text)}
 header{padding:28px max(5vw,22px) 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{font-size:1.35rem;font-weight:900;letter-spacing:.5px}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:.9rem;margin-top:5px}
+.brand{font-size:1.35rem;font-weight:900;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.tag{color:var(--muted);font-size:.9rem;margin-top:5px}
 .pill{border:1px solid #40527d;color:#cbd7ff;padding:8px 13px;border-radius:99px;font-size:.8rem}
-main{width:min(1180px,92%);margin:34px auto 60px}.hero{margin-bottom:25px}.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.75rem}
-h1{font-size:clamp(2rem,5vw,3.5rem);margin:9px 0 8px;letter-spacing:-1.5px}.hero p{color:var(--muted);max-width:700px;line-height:1.6;margin:0}
-.layout{display:grid;grid-template-columns: minmax(280px, .9fr) 1.5fr;gap:18px}.card{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 15px 40px #0002}
-h2{font-size:1.1rem;margin:0 0 15px}.hint{font-size:.85rem;color:var(--muted);line-height:1.5}
-textarea{width:100%;min-height:135px;resize:vertical;background:#0b1326;border:1px solid #354465;border-radius:12px;color:var(--text);padding:14px;font: .95rem/1.6 ui-monospace,Consolas,monospace;outline:none}
-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7c9cff22}
-label{display:block;color:var(--muted);font-size:.84rem;margin:15px 0 7px}
-select{background:#0b1326;color:var(--text);border:1px solid #354465;padding:10px;border-radius:10px;width:100%}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}button{border:0;border-radius:11px;padding:11px 16px;font-weight:800;cursor:pointer;background:linear-gradient(100deg,var(--accent),#9e8bff);color:#081027}
-button.secondary{background:#263452;color:var(--text);border:1px solid #40527d}button:hover{filter:brightness(1.12)}
+main{width:min(1180px,92%);margin:34px auto 60px}
+.hero{margin-bottom:25px}
+.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.75rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);margin:9px 0 8px;letter-spacing:-1.5px}
+.hero p{color:var(--muted);max-width:760px;line-height:1.6;margin:0}
+.card{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 15px 40px #0002;margin-bottom:18px}
+h2{font-size:1.1rem;margin:0 0 15px}
+.hint{font-size:.85rem;color:var(--muted);line-height:1.5}
+.variable-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.variable-card{background:#101a30;border:1px solid #344568;border-radius:15px;padding:16px;min-width:0}
+.variable-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.variable-head input{font-weight:800;font-size:1rem;max-width:70%}
+input,textarea,select{background:#0b1326;color:var(--text);border:1px solid #354465;border-radius:10px;padding:10px;width:100%;font:inherit;outline:none}
+textarea{min-height:120px;resize:vertical;font:.92rem/1.6 ui-monospace,Consolas,monospace}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7c9cff22}
+label{display:block;color:var(--muted);font-size:.84rem;margin:12px 0 7px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+button{border:0;border-radius:11px;padding:11px 16px;font-weight:800;cursor:pointer;background:linear-gradient(100deg,var(--accent),#9e8bff);color:#081027}
+button.secondary{background:#263452;color:var(--text);border:1px solid #40527d}
+button.danger{background:#42283b;color:#ffd9e5;border:1px solid #70435b}
+button:hover{filter:brightness(1.12)}
+.chart-switcher{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 12px}
+.chart-switcher button{min-width:42px;padding:9px 14px;font-size:1.1rem}
+.chart-name{min-width:130px;text-align:center;font-weight:800;color:var(--cyan)}
+.remove-btn{padding:7px 10px;font-size:.75rem}
 .error{color:#ff9aab;font-size:.86rem;min-height:22px;margin-top:10px}
-.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.metric{background:var(--panel2);border:1px solid #2c3b60;border-radius:15px;padding:15px;min-width:0}
-.metric .name{font-size:.78rem;color:var(--muted);margin-bottom:8px}.metric .value{font-size:clamp(1.05rem,2vw,1.55rem);font-weight:900;overflow-wrap:anywhere}.metric .note{font-size:.72rem;color:#91a5d2;margin-top:5px}
-.lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.table-wrap{overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--cyan);font-weight:800}
-canvas{width:100%;height:245px;display:block;background:#0b1326;border:1px solid #2b3858;border-radius:12px}
+.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metric{background:var(--panel2);border:1px solid #2c3b60;border-radius:13px;padding:12px;min-width:0}
+.metric .name{font-size:.75rem;color:var(--muted);margin-bottom:7px}
+.metric .value{font-size:clamp(1rem,2vw,1.35rem);font-weight:900;overflow-wrap:anywhere}
+.metric .note{font-size:.7rem;color:#91a5d2;margin-top:5px}
+.analysis-card{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.analysis-card h3{margin:0 0 13px;color:var(--cyan)}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+th{color:var(--cyan);font-weight:800}
+canvas{width:100%;height:230px;display:block;background:#0b1326;border:1px solid #2b3858;border-radius:12px}
 .data-line{color:var(--muted);font-size:.85rem;line-height:1.6;margin-top:12px;overflow-wrap:anywhere}
 footer{text-align:center;color:#8390ad;font-size:.8rem;padding:22px;border-top:1px solid var(--line)}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.lower{grid-template-columns:1fr}header{padding-top:20px}.card{padding:17px}}
+@media(max-width:850px){.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lower{grid-template-columns:1fr}header{padding-top:20px}.card{padding:17px}.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
+
 <header>
-  <div><div class="brand">STAT<span>IFY</span> <span style="color:#edf2ff">/</span> LAB</div><div class="tag">Interactive Statistics Calculator</div></div>
+  <div>
+    <div class="brand">STAT<span>IFY</span> <span style="color:#edf2ff">/</span> LAB</div>
+    <div class="tag">Interactive Multi-Variable Statistics Calculator</div>
+  </div>
   <div class="pill">MATH EXPO 2K26 · STATISTICS</div>
 </header>
+
 <main>
   <section class="hero">
     <div class="eyebrow">Explore data. Discover patterns.</div>
-    <h1>Make numbers <span style="color:var(--cyan)">make sense.</span></h1>
-    <p>Enter a set of numbers and explore its statistical story. Calculate measures of central tendency and spread, build a frequency table, and view a histogram — all in one place.</p>
+    <h1>Analyse <span style="color:var(--cyan)">multiple variables.</span></h1>
+    <p>Enter two or more datasets, calculate statistics for each variable, compare their results, and view individual graphs. Each variable can contain a different number of values.</p>
   </section>
-  <section class="layout">
-    <div class="card">
-      <h2>01 / Enter your data</h2>
-      <p class="hint">Type numbers separated by commas, spaces, or new lines. Example: 12, 15, 18, 18, 20, 22, 25</p>
-      <textarea id="dataInput" aria-label="Data values">12, 15, 18, 18, 20, 22, 25, 25, 25, 30</textarea>
-      <label for="method">Variance method</label>
-      <select id="method"><option value="population">Population (divide by N)</option><option value="sample">Sample (divide by N − 1)</option></select>
-      <div class="actions"><button id="calculateBtn">Calculate statistics ↗</button><button class="secondary" id="sampleBtn">Load sample data</button><button class="secondary" id="clearBtn">Clear</button></div>
-      <div class="error" id="error" role="alert"></div>
-      <div class="data-line" id="dataSummary" aria-live="polite"></div>
+
+  <section class="card">
+    <h2>01 / Enter multiple variables</h2>
+    <p class="hint">Give each variable a name and enter its values. Separate numbers using commas, spaces, semicolons, or new lines. Example: 12, 15, 18, 20.</p>
+    <div id="variableList" class="variable-grid"></div>
+    <div class="actions">
+      <button id="addVariableBtn">+ Add variable</button>
+      <button id="calculateBtn">Analyse all variables ↗</button>
+      <button class="secondary" id="sampleBtn">Load sample data</button>
+      <button class="secondary" id="clearBtn">Clear all</button>
     </div>
-    <div class="card">
-      <h2>02 / Statistical results</h2>
-      <div class="results" id="results">
-        <div class="metric"><div class="name">Mean</div><div class="value">—</div><div class="note">Average value</div></div>
-        <div class="metric"><div class="name">Median</div><div class="value">—</div><div class="note">Middle value</div></div>
-        <div class="metric"><div class="name">Mode</div><div class="value">—</div><div class="note">Most frequent</div></div>
-        <div class="metric"><div class="name">Range</div><div class="value">—</div><div class="note">Maximum − minimum</div></div>
-        <div class="metric"><div class="name">Variance</div><div class="value">—</div><div class="note">Spread squared</div></div>
-        <div class="metric"><div class="name">Std. deviation</div><div class="value">—</div><div class="note">Typical spread</div></div>
-        <div class="metric"><div class="name">Q1</div><div class="value">—</div><div class="note">First quartile</div></div>
-        <div class="metric"><div class="name">Q3</div><div class="value">—</div><div class="note">Third quartile</div></div>
-      </div>
-      <div class="data-line" id="extraStats">Q2 is the median. Interquartile range (IQR): —</div>
-    </div>
+    <div class="error" id="error" role="alert"></div>
+    <label for="method">Variance method</label>
+    <select id="method">
+      <option value="population">Population (divide by N)</option>
+      <option value="sample">Sample (divide by N − 1)</option>
+    </select>
+    <div class="data-line" id="dataSummary" aria-live="polite"></div>
   </section>
-  <section class="lower">
-    <div class="card">
-      <h2>03 / Frequency table</h2>
-      <p class="hint">Each distinct value and the number of times it appears.</p>
-      <div class="table-wrap"><table><thead><tr><th>Value</th><th>Frequency</th><th>Relative frequency</th></tr></thead><tbody id="frequencyBody"><tr><td colspan="3">Calculate to see the table.</td></tr></tbody></table></div>
-    </div>
-    <div class="card">
-      <h2>04 / Data histogram</h2>
-      <p class="hint">A visual view of how your values are distributed.</p>
-      <canvas id="histogram" width="700" height="300" aria-label="Histogram of entered data"></canvas>
-      <div class="data-line" id="chartNote">The chart will appear after calculation.</div>
+
+  <section class="card">
+    <h2>02 / Variable comparison</h2>
+    <p class="hint">Compare the main statistical measures of every entered variable in one table.</p>
+    <div class="table-wrap">
+      <table id="comparisonTable">
+        <thead>
+          <tr>
+            <th>Variable</th><th>Count</th><th>Mean</th><th>Median</th><th>Mode</th><th>Range</th><th>Variance</th><th>Std. deviation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="8">Analyse your variables to see the comparison.</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
-  <section class="card" style="margin-top:18px">
-    <h2>05 / How to understand the results</h2>
+
+  <section class="card">
+    <h2>03 / Individual statistical analysis</h2>
+    <p class="hint">Detailed results, frequency table and graphs are generated separately for each variable.</p>
+    <div id="analysisResults"><p class="hint">Your variable analysis will appear here after calculation.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>04 / How to understand the results</h2>
     <div class="hint" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px">
       <div><b style="color:var(--cyan)">Central tendency</b><br>Mean, median and mode describe the centre of a dataset.</div>
       <div><b style="color:var(--cyan)">Dispersion</b><br>Range, variance and standard deviation describe how spread out the data is.</div>
-      <div><b style="color:var(--cyan)">Quartiles</b><br>Q1 and Q3 divide the ordered data into four parts. IQR = Q3 − Q1.</div>
-      <div><b style="color:var(--cyan)">Frequency</b><br>Frequency counts how often each distinct value occurs.</div>
+      <div><b style="color:var(--cyan)">Quartiles</b><br>Q1 and Q3 divide ordered data into four parts. IQR = Q3 − Q1.</div>
+      <div><b style="color:var(--cyan)">Comparison</b><br>Compare variables using their mean, median and spread. Variables with different units should be interpreted carefully.</div>
     </div>
   </section>
 </main>
+
 <footer>STATIFY · An educational statistics project for MATH EXPO 2K26</footer>
+
 <script>
 const $ = id => document.getElementById(id);
-const fmt = n => Number.isFinite(n) ? Number(n.toFixed(4)).toString() : "—";
-function median(a){const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2}
-function quartiles(sorted){
-  const n=sorted.length, mid=Math.floor(n/2);
-  const lower=sorted.slice(0,mid), upper=sorted.slice(Math.ceil(n/2));
-  return {q1:lower.length?median(lower):sorted[0],q3:upper.length?median(upper):sorted[n-1]};
+let variableCounter = 0;
+
+const fmt = n => Number.isFinite(n)
+  ? Number(n.toFixed(4)).toString()
+  : "—";
+
+function addVariable(name = "", values = "") {
+  variableCounter++;
+  const id = variableCounter;
+  const card = document.createElement("div");
+
+  card.className = "variable-card";
+  card.dataset.variableId = id;
+
+  card.innerHTML = `
+    <div class="variable-head">
+      <strong style="color:var(--cyan)">Variable ${id}</strong>
+      <button type="button" class="danger remove-btn" aria-label="Remove variable">Remove</button>
+    </div>
+    <label for="varName${id}">Variable name</label>
+    <input id="varName${id}" class="var-name" type="text" maxlength="35" value="${escapeHTML(name || "Variable " + id)}" placeholder="Example: Mathematics">
+    <label for="varData${id}">Enter numerical data</label>
+    <textarea id="varData${id}" class="var-data" placeholder="Example: 10, 20, 30">${escapeHTML(values)}</textarea>
+  `;
+
+  card.querySelector(".remove-btn").addEventListener("click", () => {
+    if ($$(".variable-card").length <= 1) {
+      $("error").textContent = "At least one variable is required.";
+      return;
+    }
+    card.remove();
+    $("error").textContent = "";
+  });
+
+  $("variableList").appendChild(card);
 }
-function parseData(){
-  const raw=$("dataInput").value.trim();
-  if(!raw) throw new Error("Please enter at least one number.");
-  const tokens=raw.split(/[,\s;]+/).filter(Boolean);
-  const values=tokens.map(Number);
-  if(values.some(v=>!Number.isFinite(v))) throw new Error("Please enter valid numbers only. Separate values with commas or spaces.");
-  if(values.length>5000) throw new Error("Please enter no more than 5,000 values.");
+
+function $$(selector) {
+  return [...document.querySelectorAll(selector)];
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[ch]));
+}
+
+function median(a) {
+  const m = Math.floor(a.length / 2);
+  return a.length % 2 ? a[m] : (a[m-1] + a[m]) / 2;
+}
+
+function quartiles(sorted) {
+  const mid = Math.floor(sorted.length / 2);
+  const lower = sorted.slice(0, mid);
+  const upper = sorted.slice(Math.ceil(sorted.length / 2));
+
+  return {
+    q1: lower.length ? median(lower) : sorted[0],
+    q3: upper.length ? median(upper) : sorted[sorted.length-1]
+  };
+}
+
+function parseValues(raw) {
+  if (!raw.trim()) throw new Error("Enter at least one number.");
+
+  const tokens = raw.trim().split(/[,\s;]+/).filter(Boolean);
+  const values = tokens.map(Number);
+
+  if (values.some(v => !Number.isFinite(v))) {
+    throw new Error("Use valid numbers only.");
+  }
+
+  if (values.length > 5000) {
+    throw new Error("A variable can contain no more than 5,000 values.");
+  }
+
   return values;
 }
-function setMetrics(items){
-  $("results").innerHTML=items.map(([name,value,note])=>`<div class="metric"><div class="name">${name}</div><div class="value">${value}</div><div class="note">${note}</div></div>`).join("");
+
+function analyse(name, data) {
+  const sorted = [...data].sort((a,b) => a-b);
+  const n = data.length;
+  const mean = data.reduce((s,v) => s+v,0) / n;
+  const med = median(sorted);
+
+  const freq = new Map();
+  data.forEach(v => freq.set(v,(freq.get(v)||0)+1));
+
+  const maxFreq = Math.max(...freq.values());
+  const modes = [...freq]
+    .filter(([,f]) => f===maxFreq)
+    .map(([v]) => v)
+    .sort((a,b) => a-b);
+
+  const sample = $("method").value === "sample";
+  const denominator = n - (sample ? 1 : 0);
+  const sumSq = data.reduce((s,v) => s+(v-mean)**2,0);
+  const variance = denominator > 0 ? sumSq/denominator : NaN;
+
+  const {q1,q3} = quartiles(sorted);
+  const min = sorted[0];
+  const max = sorted[n-1];
+
+  return {
+    name,data,sorted,n,mean,median:med,
+    mode:modes.length===n ? "No unique mode" : modes.map(fmt).join(", "),
+    range:max-min,variance,sd:Math.sqrt(variance),
+    q1,q3,iqr:q3-q1,freq
+  };
 }
-function drawHistogram(data){
-  const canvas=$("histogram"),ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
-  ctx.clearRect(0,0,w,h);ctx.fillStyle="#0b1326";ctx.fillRect(0,0,w,h);
-  const min=Math.min(...data),max=Math.max(...data),bins=Math.min(10,Math.max(1,Math.ceil(Math.sqrt(data.length))));
-  const counts=Array(bins).fill(0);
-  if(min===max) counts[0]=data.length;
-  else data.forEach(v=>{let i=Math.floor((v-min)/(max-min)*bins);counts[Math.min(bins-1,i)]++});
-  const left=48,right=18,top=20,bottom=45,plotW=w-left-right,plotH=h-top-bottom,maxCount=Math.max(...counts,1);
-  ctx.strokeStyle="#405174";ctx.lineWidth=1;ctx.fillStyle="#a8b4d0";ctx.font="14px Arial";
-  for(let i=0;i<=4;i++){const y=top+plotH-i*plotH/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillText(String(Math.round(maxCount*i/4)),8,y+5)}
+
+function drawHistogram(canvas,data) {
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = "#0b1326";
+  ctx.fillRect(0,0,w,h);
+
+  const min = Math.min(...data);
+  const max = Math.max(...data);
+  const bins = Math.min(10,Math.max(1,Math.ceil(Math.sqrt(data.length))));
+  const counts = Array(bins).fill(0);
+
+  if (min===max) counts[0] = data.length;
+  else data.forEach(v => {
+    const i = Math.floor((v-min)/(max-min)*bins);
+    counts[Math.min(bins-1,i)]++;
+  });
+
+  const left=48,right=18,top=20,bottom=40;
+  const plotW=w-left-right,plotH=h-top-bottom;
+  const maxCount=Math.max(...counts,1);
+
+  ctx.strokeStyle="#405174";
+  ctx.lineWidth=1;
+  ctx.fillStyle="#a8b4d0";
+  ctx.font="14px Arial";
+
+  for(let i=0;i<=4;i++){
+    const y=top+plotH-i*plotH/4;
+    ctx.beginPath();
+    ctx.moveTo(left,y);
+    ctx.lineTo(w-right,y);
+    ctx.stroke();
+    ctx.fillText(String(Math.round(maxCount*i/4)),8,y+5);
+  }
+
   const slot=plotW/bins;
-  counts.forEach((c,i)=>{const bh=c/maxCount*(plotH-5),x=left+i*slot+5,y=top+plotH-bh;ctx.fillStyle="#7c9cff";ctx.fillRect(x,y,Math.max(2,slot-10),bh);ctx.fillStyle="#edf2ff";ctx.fillText(String(c),x+Math.max(0,(slot-10)/2-4),y-6)});
-  ctx.fillStyle="#a8b4d0";ctx.font="13px Arial";ctx.fillText(fmt(min),left, h-15);ctx.fillText(fmt(max),w-right-35,h-15);
-  ctx.fillStyle="#55dfd0";ctx.fillText("Data value range",w/2-48,h-15);
-  $("chartNote").textContent=`${bins} interval${bins===1?"":"s"} · ${data.length} data point${data.length===1?"":"s"}`;
+
+  counts.forEach((c,i)=>{
+    const bh=c/maxCount*(plotH-5);
+    const x=left+i*slot+5;
+    const y=top+plotH-bh;
+
+    ctx.fillStyle="#7c9cff";
+    ctx.fillRect(x,y,Math.max(2,slot-10),bh);
+    ctx.fillStyle="#edf2ff";
+    ctx.fillText(String(c),x+Math.max(0,(slot-10)/2-4),y-6);
+  });
+
+  ctx.fillStyle="#a8b4d0";
+  ctx.font="13px Arial";
+  ctx.fillText(fmt(min),left,h-12);
+  ctx.fillText(fmt(max),w-right-35,h-12);
 }
-function calculate(){
-  try{
-    const data=parseData(),sorted=[...data].sort((a,b)=>a-b),n=data.length;
-    const mean=data.reduce((s,v)=>s+v,0)/n,med=median(sorted);
-    const freq=new Map();data.forEach(v=>freq.set(v,(freq.get(v)||0)+1));
-    const maxFreq=Math.max(...freq.values()),modes=[...freq].filter(([,f])=>f===maxFreq).map(([v])=>v).sort((a,b)=>a-b);
-    const sumSq=data.reduce((s,v)=>s+(v-mean)**2,0),sample=$("method").value==="sample";
-    const variance=(n-(sample?1:0)>0)?sumSq/(n-(sample?1:0)):NaN;
-    const {q1,q3}=quartiles(sorted),min=sorted[0],max=sorted[n-1];
-    setMetrics([
-      ["Mean",fmt(mean),"Sum ÷ number of values"],
-      ["Median",fmt(med),"Middle of ordered data"],
-      ["Mode",modes.length===n?"No unique mode":modes.map(fmt).join(", "),"Highest frequency: "+maxFreq],
-      ["Range",fmt(max-min),"Maximum − minimum"],
-      ["Variance",fmt(variance),sample?"Sample variance":"Population variance"],
-      ["Std. deviation",fmt(Math.sqrt(variance)),"Square root of variance"],
-      ["Q1",fmt(q1),"Median of lower half"],
-      ["Q3",fmt(q3),"Median of upper half"]
-    ]);
-    $("extraStats").textContent=`Q2 (median): ${fmt(med)} · Interquartile range (IQR): ${fmt(q3-q1)} · Count: ${n} · Minimum: ${fmt(min)} · Maximum: ${fmt(max)}`;
-    const body=$("frequencyBody");body.innerHTML=[...freq].sort((a,b)=>a[0]-b[0]).map(([v,f])=>`<tr><td>${fmt(v)}</td><td>${f}</td><td>${fmt(f/n*100)}%</td></tr>`).join("");
-    $("dataSummary").textContent=`Successfully analysed ${n} value${n===1?"":"s"}. Sorted: ${sorted.slice(0,30).map(fmt).join(", ")}${n>30?" …":""}`;
-    $("error").textContent="";drawHistogram(data);
-  }catch(e){$("error").textContent=e.message}
+
+function renderAnalysis(items) {
+  $("comparisonTable").querySelector("tbody").innerHTML =
+    items.map(x => `
+      <tr>
+        <td>${escapeHTML(x.name)}</td>
+        <td>${x.n}</td>
+        <td>${fmt(x.mean)}</td>
+        <td>${fmt(x.median)}</td>
+        <td>${escapeHTML(x.mode)}</td>
+        <td>${fmt(x.range)}</td>
+        <td>${fmt(x.variance)}</td>
+        <td>${fmt(x.sd)}</td>
+      </tr>
+    `).join("");
+
+  $("analysisResults").innerHTML = items.map((x,i) => `
+    <div class="analysis-card">
+      <h3>${escapeHTML(x.name)}</h3>
+
+      <div class="results">
+        <div class="metric"><div class="name">Mean</div><div class="value">${fmt(x.mean)}</div><div class="note">Average value</div></div>
+        <div class="metric"><div class="name">Median</div><div class="value">${fmt(x.median)}</div><div class="note">Middle value</div></div>
+        <div class="metric"><div class="name">Mode</div><div class="value">${escapeHTML(x.mode)}</div><div class="note">Most frequent</div></div>
+        <div class="metric"><div class="name">Range</div><div class="value">${fmt(x.range)}</div><div class="note">Maximum − minimum</div></div>
+        <div class="metric"><div class="name">Variance</div><div class="value">${fmt(x.variance)}</div><div class="note">${$("method").value==="sample"?"Sample variance":"Population variance"}</div></div>
+        <div class="metric"><div class="name">Std. deviation</div><div class="value">${fmt(x.sd)}</div><div class="note">Square root of variance</div></div>
+        <div class="metric"><div class="name">Q1</div><div class="value">${fmt(x.q1)}</div><div class="note">First quartile</div></div>
+        <div class="metric"><div class="name">Q3</div><div class="value">${fmt(x.q3)}</div><div class="note">Third quartile</div></div>
+      </div>
+
+      <p class="data-line">
+        Count: ${x.n} · Minimum: ${fmt(x.sorted[0])} · Maximum: ${fmt(x.sorted[x.n-1])} · IQR: ${fmt(x.iqr)}
+      </p>
+
+      <div class="lower">
+        <div>
+          <h4>Frequency table</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Value</th><th>Frequency</th><th>Relative frequency</th></tr>
+              </thead>
+              <tbody>
+                ${[...x.freq].sort((a,b)=>a[0]-b[0]).map(([v,f])=>`
+                  <tr>
+                    <td>${fmt(v)}</td>
+                    <td>${f}</td>
+                    <td>${fmt(f/x.n*100)}%</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h4>04 / Data Visualization</h4>
+
+          <div class="chart-switcher" aria-label="Change graph type">
+            <button class="secondary" type="button" onclick="cycleChart(${i},-1)" aria-label="Previous graph">&lt;</button>
+            <span class="chart-name" id="chartName${i}">Histogram</span>
+            <button class="secondary" type="button" onclick="cycleChart(${i},1)" aria-label="Next graph">&gt;</button>
+          </div>
+
+          <canvas id="hist${i}" width="700" height="280"></canvas>
+          <p class="data-line" id="chartNote${i}">Choose a graph type.</p>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  window.currentAnalyses = items;
+
+  items.forEach((x,i)=>{
+    x.chartType = "histogram";
+    updateChart(i);
+  });
 }
+
+/* LEFT AND RIGHT ARROW BUTTON FUNCTION */
+function cycleChart(index,direction) {
+  const item = window.currentAnalyses && window.currentAnalyses[index];
+  if (!item) return;
+
+  const types = ["histogram","pie","bar","scatter"];
+  const current = types.indexOf(item.chartType || "histogram");
+
+  item.chartType = types[
+    (current+direction+types.length)%types.length
+  ];
+
+  updateChart(index);
+}
+
+function updateChart(index) {
+  const item = window.currentAnalyses && window.currentAnalyses[index];
+  if (!item) return;
+
+  const type = item.chartType || "histogram";
+
+  const names = {
+    histogram:"Histogram",
+    pie:"Pie Chart",
+    bar:"Bar Graph",
+    scatter:"Scatter Plot"
+  };
+
+  $("chartName"+index).textContent = names[type];
+
+  const canvas = $("hist"+index);
+
+  if (type==="pie") drawPieChart(canvas,item);
+  else if (type==="bar") drawBarChart(canvas,item);
+  else if (type==="scatter") drawScatterPlot(canvas,item);
+  else drawHistogram(canvas,item.data);
+
+  $("chartNote"+index).textContent = ({
+    histogram:"Histogram: grouped numerical distribution.",
+    pie:"Pie chart: percentage share of each distinct value.",
+    bar:"Bar graph: frequency of each distinct value.",
+    scatter:"Scatter plot: observation number (X) versus data value (Y)."
+  })[type];
+}
+
+function chartBase(canvas,title) {
+  const ctx=canvas.getContext("2d");
+  const w=canvas.width,h=canvas.height;
+
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="#0b1326";
+  ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="#edf2ff";
+  ctx.font="bold 16px Arial";
+  ctx.fillText(title,18,25);
+
+  return {ctx,w,h};
+}
+
+function drawPieChart(canvas,item) {
+  const {ctx,w,h}=chartBase(canvas,"Value frequency");
+
+  const entries=[...item.freq].sort((a,b)=>a[0]-b[0]);
+
+  const colors=[
+    "#7c9cff","#55dfd0","#e9a0ff","#ffbd69",
+    "#ff8fa3","#a7e08a","#b7a5ff","#65b8ff",
+    "#ffd166","#f28482"
+  ];
+
+  const cx=w*.34,cy=h*.56;
+  const r=Math.min(h*.34,w*.22);
+  let angle=-Math.PI/2;
+
+  entries.forEach(([value,count],i)=>{
+    const next=angle+count/item.n*Math.PI*2;
+
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,angle,next);
+    ctx.closePath();
+
+    ctx.fillStyle=colors[i%colors.length];
+    ctx.fill();
+
+    ctx.strokeStyle="#0b1326";
+    ctx.lineWidth=2;
+    ctx.stroke();
+
+    angle=next;
+  });
+
+  ctx.font="12px Arial";
+
+  entries.slice(0,12).forEach(([value,count],i)=>{
+    const y=50+i*17;
+
+    ctx.fillStyle=colors[i%colors.length];
+    ctx.fillRect(w*.62,y-9,10,10);
+
+    ctx.fillStyle="#edf2ff";
+    ctx.fillText(
+      String(value)+": "+count+" ("+(count/item.n*100).toFixed(1)+"%)",
+      w*.62+15,y
+    );
+  });
+
+  if(entries.length>12){
+    ctx.fillStyle="#a8b4d0";
+    ctx.fillText("+"+(entries.length-12)+" more values",w*.62,h-10);
+  }
+}
+
+function drawBarChart(canvas,item) {
+  const {ctx,w,h}=chartBase(canvas,"Frequency by value");
+
+  const entries=[...item.freq]
+    .sort((a,b)=>a[0]-b[0])
+    .slice(0,24);
+
+  const left=48,right=15,top=45,bottom=55;
+  const pw=w-left-right,ph=h-top-bottom;
+  const max=Math.max(...entries.map(x=>x[1]),1);
+
+  ctx.strokeStyle="#405174";
+  ctx.fillStyle="#a8b4d0";
+  ctx.font="12px Arial";
+
+  for(let i=0;i<=4;i++){
+    const y=top+ph-i*ph/4;
+
+    ctx.beginPath();
+    ctx.moveTo(left,y);
+    ctx.lineTo(w-right,y);
+    ctx.stroke();
+
+    ctx.fillText(String(Math.round(max*i/4)),8,y+4);
+  }
+
+  const slot=pw/entries.length;
+
+  entries.forEach(([value,count],i)=>{
+    const bh=count/max*(ph-4);
+    const x=left+i*slot+3;
+    const y=top+ph-bh;
+
+    ctx.fillStyle="#7c9cff";
+    ctx.fillRect(x,y,Math.max(2,slot-6),bh);
+
+    ctx.fillStyle="#edf2ff";
+    ctx.fillText(String(count),x,y-5);
+
+    ctx.save();
+    ctx.translate(x+slot/2,h-12);
+    ctx.rotate(-Math.PI/4);
+    ctx.fillStyle="#a8b4d0";
+    ctx.fillText(String(value),0,0);
+    ctx.restore();
+  });
+
+  if(item.freq.size>24){
+    ctx.fillStyle="#a8b4d0";
+    ctx.fillText("Showing first 24 distinct values",left,h-2);
+  }
+}
+
+function drawScatterPlot(canvas,item) {
+  const {ctx,w,h}=chartBase(canvas,"Observation number vs data value");
+
+  const data=item.data;
+  const min=Math.min(...data);
+  const max=Math.max(...data);
+
+  const left=55,right=20,top=45,bottom=42;
+  const pw=w-left-right,ph=h-top-bottom;
+
+  const yMin=min===max?min-1:min;
+  const yMax=min===max?max+1:max;
+
+  ctx.strokeStyle="#405174";
+  ctx.fillStyle="#a8b4d0";
+  ctx.font="12px Arial";
+
+  for(let i=0;i<=4;i++){
+    const y=top+ph-i*ph/4;
+
+    ctx.beginPath();
+    ctx.moveTo(left,y);
+    ctx.lineTo(w-right,y);
+    ctx.stroke();
+
+    ctx.fillText(
+      (yMin+(yMax-yMin)*i/4).toFixed(2),
+      5,y+4
+    );
+  }
+
+  const xMax=Math.max(data.length-1,1);
+
+  data.forEach((value,i)=>{
+    const x=left+(i/xMax)*pw;
+    const y=top+(1-(value-yMin)/(yMax-yMin))*ph;
+
+    ctx.beginPath();
+    ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle="#55dfd0";
+    ctx.fill();
+  });
+
+  ctx.fillStyle="#edf2ff";
+  ctx.fillText("Observation number",w/2-55,h-10);
+
+  ctx.save();
+  ctx.translate(15,h/2+30);
+  ctx.rotate(-Math.PI/2);
+  ctx.fillText("Data value",0,0);
+  ctx.restore();
+}
+
+function calculate() {
+  try {
+    const cards=$$(".variable-card");
+
+    if(!cards.length) {
+      throw new Error("Add at least one variable.");
+    }
+
+    const items=cards.map((card,index)=>{
+      const name=card.querySelector(".var-name").value.trim()
+        ||"Variable "+(index+1);
+
+      const data=parseValues(
+        card.querySelector(".var-data").value
+      );
+
+      return analyse(name,data);
+    });
+
+    renderAnalysis(items);
+
+    $("dataSummary").textContent=
+      `Successfully analysed ${items.length} variable${items.length===1?"":"s"} containing ${items.reduce((s,x)=>s+x.n,0)} values in total.`;
+
+    $("error").textContent="";
+  } catch(e) {
+    $("error").textContent=e.message;
+  }
+}
+
+$("addVariableBtn").addEventListener("click",()=>addVariable());
 $("calculateBtn").addEventListener("click",calculate);
-$("sampleBtn").addEventListener("click",()=>{$("dataInput").value="12, 15, 18, 18, 20, 22, 25, 25, 25, 30";calculate()});
-$("clearBtn").addEventListener("click",()=>{$("dataInput").value="";$("error").textContent="";$("dataSummary").textContent="";$("extraStats").textContent="Q2 is the median. Interquartile range (IQR): —";$("frequencyBody").innerHTML='<tr><td colspan="3">Calculate to see the table.</td></tr>';$("results").querySelectorAll(".value").forEach(x=>x.textContent="—");const c=$("histogram").getContext("2d");c.clearRect(0,0,700,300);$("chartNote").textContent="The chart will appear after calculation."});
+
+$("sampleBtn").addEventListener("click",()=>{
+  $("variableList").innerHTML="";
+  variableCounter=0;
+
+  addVariable("Mathematics","12, 15, 18, 18, 20, 22, 25, 25, 25, 30");
+  addVariable("Science","14, 16, 17, 19, 21, 22, 24, 26, 27, 28");
+  addVariable("English","10, 13, 15, 17, 18, 20, 22, 23, 25, 27");
+
+  calculate();
+});
+
+$("clearBtn").addEventListener("click",()=>{
+  $("variableList").innerHTML="";
+  variableCounter=0;
+
+  addVariable("Variable 1","");
+
+  $("comparisonTable").querySelector("tbody").innerHTML=
+    '<tr><td colspan="8">Analyse your variables to see the comparison.</td></tr>';
+
+  $("analysisResults").innerHTML=
+    '<p class="hint">Your variable analysis will appear here after calculation.</p>';
+
+  $("dataSummary").textContent="";
+  $("error").textContent="";
+});
+
 $("method").addEventListener("change",calculate);
+
+addVariable("Mathematics","12, 15, 18, 18, 20, 22, 25, 25, 25, 30");
+addVariable("Science","14, 16, 17, 19, 21, 22, 24, 26, 27, 28");
+
 calculate();
 </script>
 </body>
